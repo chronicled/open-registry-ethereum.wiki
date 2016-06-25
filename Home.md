@@ -1,11 +1,16 @@
 # URN format
 > Draft
 
-Multiple sections (between “:”) can be used to point out which type of id is used. It is also variable.
-Format <Category>[:<Subcategory>[:<sub-Subcategory> … ]]:<ID>
+Multiple sections (between “:”) can be used to point out which type of id is used. Number of sections is variable, though there should be at least one.
 
-Not encoded version. See below.
+### Format 
 
+`<Category>[:<Subcategory>[:<sub-Subcategory> … ]]:<ID>`
+
+All categories are case-insensitive. But `<ID>` is **case-sensitive**, mostly because of Base64 encoding support.
+
+
+### Unencoded examples (see Base64 below)
 Elliptic Curve Public Key
 
 `pbk:ec:secp256r1:0260fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6`
@@ -29,7 +34,8 @@ RSA public key
 
 IDs itself which are in hex/binary form should be converted into base64 to save space.
 
-## BASE64 version for the same URNs (which is stored in the Open Registry)
+## BASE64 version for the same URNs 
+###(which is stored in the Open Registry)
 
 Elliptic Curve Public Key
 
@@ -71,16 +77,21 @@ Format:
 `<Polarity>:<Xcoordinate>`
 
 ### Polarities
-Since there's no polarity when using modulus (as is in elliptic curve) we'll be storing whether Y is even.
-even -> `0x02`
-odd -> `0x03`
+Polarity in pubkey modulus is represented as even or odd.
+
+`even` —> `0x02`
+
+`odd` —> `0x03`
+
 As it's used for Bitcoin's public key compression. 
 
 Though it’s a bit of actual information we’ll gonna use whole byte because it will anyway be padded with 0s. In base64 it will be the same length.
 
 ### URN format is following:
 `pbk` — public key
+
 `ec` — elliptic curve  (there can be different one as RSA, which is based on math factorization problem)
+
 `secp256k1` (nistp256) — particular elliptic curve (and it’s parameters) used, this one is NIST P-256. For example in Bitcoin curve is named secp256k1 which means SEC (Standards for Efficient Cryptography), P-256, k1 (Koblitz curve). So I’ve used same format for ours as well. There’s also equivalent for this curve in SEC which is secp256r1, it is also called prime256v1 by ANSI X9.62. Because SEC standard list is most complete one, it’s reasonable to use it’s name.
 
 
