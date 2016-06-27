@@ -98,3 +98,9 @@ Though it’s a bit of actual information we’ll gonna use whole byte because i
 So public key `'60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6'` will be saved as 
 
 `’pbk:ec:secp256r1:’ + ’02’ + '60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6’`
+
+
+
+### Resources used:
+
+https://www.ietf.org/rfc/rfc4492.txt
