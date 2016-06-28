@@ -17,11 +17,11 @@ Elliptic Curve Public Key
 
 BLE 
 
-`ble:4.0:0A153C993D9C`
+`ble:1.0:0A153C993D9C`
 
 NFC
 
-`nfc:04062782DF4980`
+`nfs:1.0:04062782DF4980`
 
 Serial number
 
