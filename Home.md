@@ -21,7 +21,7 @@ BLE
 
 NFC
 
-`nfs:1.0:04062782DF4980`
+`nfc:1.0:04062782DF4980`
 
 Serial number
 
