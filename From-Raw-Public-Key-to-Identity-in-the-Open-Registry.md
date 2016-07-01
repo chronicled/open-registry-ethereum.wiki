@@ -32,7 +32,6 @@ Now we just need to append our public key:
 
 `pbk:ec:secp256r1: 047462163f89fc02b989e564cf7a2ce39a806273ee4042201fb5544cc794c48975d53acb27ef5da1cba6ff90e3611637e55a14ce6a9ec25063cd0de943f1dd3b04`
 
-
 # SDK takes it from here
 
 ## Recognizing Public Key
@@ -47,6 +46,30 @@ Otherwise reject.
 
 ### Compressing Public Key
 
-- Remove first octet
+There's library provided to compress/decompress public keys at https://github.com/chronicled/open-registry-utils
+Just use ec.compress(<PublicKey>);
 
-## Compressing Identity
+Output for our example:
+
+`027462163f89fc02b989e564cf7a2ce39a806273ee4042201fb5544cc794c48975`
+
+## Encode with Base64
+
+Last step before identity can go into Open Registry is encoding compressed public key hex into base64 format.
+
+Conversion: 
+Ruby
+
+`[['027462163f89fc02b989e564cf7a2ce39a806273ee4042201fb5544cc794c48975'].pack('H*')].pack('m0')`
+
+JS:
+
+`new Buffer('027462163f89fc02b989e564cf7a2ce39a806273ee4042201fb5544cc794c48975', 'hex').toString('base64')`
+
+Result of encoding:
+
+`AnRiFj+J/AK5ieVkz3os45qAYnPuQEIgH7VUTMeUxIl1`
+
+And now we only need to return it into URN we had:
+
+`pbk:ec:secp256r1:AnRiFj+J/AK5ieVkz3os45qAYnPuQEIgH7VUTMeUxIl1`
