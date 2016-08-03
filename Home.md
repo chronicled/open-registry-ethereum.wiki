@@ -34,7 +34,58 @@ RSA public key
 
 IDs itself which are in hex/binary form should be converted into base64 to save space.
 
-## BASE64 version for the same URNs [OUTDATED]
+
+## Elliptic Curve Public Key
+We’ll be using compressed public key, which means we’ll store only X coordinate + polarity (+ / –). Also we could store only X if we will not need to store whole public key. For example if we read public key from device and verify signature for it, then we just can compare device’s Xd and Xr stored in Registry. If they’re equal then it’s authentic. Though we will store polarity anyway for ability to verify signature without reading pubkey from device and also for the future compatibility.
+Format:
+`<Polarity>:<Xcoordinate>`
+
+### Polarities
+Polarity in pubkey modulus is represented as even or odd.
+
+`even` —> `0x02`
+
+`odd` —> `0x03`
+
+As it's used for Bitcoin's public key compression. 
+
+Though it’s a bit of actual information we’ll gonna use whole byte because it will anyway be padded with 0s. In base64 it will be the same length.
+
+### URN format is following:
+`pbk` — public key
+
+`ec` — elliptic curve  (there can be different one as RSA, which is based on math factorization problem)
+
+`secp256k1` (nistp256) — particular elliptic curve (and it’s parameters) used, this one is NIST P-256. For example in Bitcoin curve is named secp256k1 which means SEC (Standards for Efficient Cryptography), P-256, k1 (Koblitz curve). So I’ve used same format for ours as well. There’s also equivalent for this curve in SEC which is secp256r1, it is also called prime256v1 by ANSI X9.62. Because SEC standard list is most complete one, it’s reasonable to use it’s name.
+
+
+So public key `'60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6'` will be saved as 
+
+`’pbk:ec:secp256r1:’ + ’02’ + '60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6’`
+
+## RSA public key
+
+Format: 
+
+`pbk:rsa:<key size in bits>:<public key of defined size><exponent used>`
+
+Example:
+
+`pbk:rsa:2048:cb47e6aada931986bb6bbf02c8618437c072cefa4e19c1ee6cb189b95a49e3ce94fb4de129c30ab7e683f827c98eb05e844af24f809ed5f217e93c14d58f64b98fc9136d3c2b56a672853a8f52c7ac7acd201b09d0f578f32f377f954905e18fa360448901d0ac538cd1102dc0821cd13a843e370471c00e95daf4bba001186c5b2220e15f2f4777aa9b0a823186c34d82fd557e245b4d5816f48bdc09dd34806982609b63012dd13fe603f23730940e68463b1b68f24ee77907925d286d55ec22bad53119f8354388e051854ef436589538f1efbf104af477dc3ca2cf29974fcf432639b8716c38c717d44c8f0c90d59f02f2ab0aef8b59c2feb460e2cbfb57010001`
+
+Size in bits:
+`2048`
+
+Key (modulus):
+`cb47e6aada931986bb6bbf02c8618437c072cefa4e19c1ee6cb189b95a49e3ce94fb4de129c30ab7e683f827c98eb05e844af24f809ed5f217e93c14d58f64b98fc9136d3c2b56a672853a8f52c7ac7acd201b09d0f578f32f377f954905e18fa360448901d0ac538cd1102dc0821cd13a843e370471c00e95daf4bba001186c5b2220e15f2f4777aa9b0a823186c34d82fd557e245b4d5816f48bdc09dd34806982609b63012dd13fe603f23730940e68463b1b68f24ee77907925d286d55ec22bad53119f8354388e051854ef436589538f1efbf104af477dc3ca2cf29974fcf432639b8716c38c717d44c8f0c90d59f02f2ab0aef8b59c2feb460e2cbfb57`
+
+Key (exponent):
+`010001`
+
+
+Note: exponent may be omitted, in this case exponent `0x010001` should be used as default.
+
+### [OUTDATED] BASE64 version for the same URNs 
 
 Elliptic Curve Public Key
 
@@ -70,33 +121,6 @@ JS:
 
 
 
-## Public key itself
-We’ll be using compressed public key, which means we’ll store only X coordinate + polarity (+ / –). Also we could store only X if we will not need to store whole public key. For example if we read public key from device and verify signature for it, then we just can compare device’s Xd and Xr stored in Registry. If they’re equal then it’s authentic. Though we will store polarity anyway for ability to verify signature without reading pubkey from device and also for the future compatibility.
-Format:
-`<Polarity>:<Xcoordinate>`
-
-### Polarities
-Polarity in pubkey modulus is represented as even or odd.
-
-`even` —> `0x02`
-
-`odd` —> `0x03`
-
-As it's used for Bitcoin's public key compression. 
-
-Though it’s a bit of actual information we’ll gonna use whole byte because it will anyway be padded with 0s. In base64 it will be the same length.
-
-### URN format is following:
-`pbk` — public key
-
-`ec` — elliptic curve  (there can be different one as RSA, which is based on math factorization problem)
-
-`secp256k1` (nistp256) — particular elliptic curve (and it’s parameters) used, this one is NIST P-256. For example in Bitcoin curve is named secp256k1 which means SEC (Standards for Efficient Cryptography), P-256, k1 (Koblitz curve). So I’ve used same format for ours as well. There’s also equivalent for this curve in SEC which is secp256r1, it is also called prime256v1 by ANSI X9.62. Because SEC standard list is most complete one, it’s reasonable to use it’s name.
-
-
-So public key `'60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6'` will be saved as 
-
-`’pbk:ec:secp256r1:’ + ’02’ + '60fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6’`
 
 
 
