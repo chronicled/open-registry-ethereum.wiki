@@ -10,7 +10,7 @@ Multiple sections (between “:”) can be used to point out which type of id is
 All categories are case-insensitive. But `<ID>` is **case-sensitive**, mostly because of Base64 encoding support.
 
 
-### Unencoded examples (see Base64 below)
+### Examples
 Elliptic Curve Public Key
 
 `pbk:ec:secp256r1:0260fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6`
@@ -34,8 +34,7 @@ RSA public key
 
 IDs itself which are in hex/binary form should be converted into base64 to save space.
 
-## BASE64 version for the same URNs 
-###(which is stored in the Open Registry)
+## BASE64 version for the same URNs [OUTDATED]
 
 Elliptic Curve Public Key
 
