@@ -46,7 +46,7 @@ The following identity-related protocols are supported by the URN syntax:
 * NFC identifier
 * Serial number
 
-Additional protocols will be added. If you are working on a project and need us to extend our support, please, get in touch with us via our [forum](forum.chronicled.org).
+Additional protocols will be added. If you are working on a project and need us to extend our support, please, get in touch with us via our [forum](http://forum.chronicled.org).
 
 ## Elliptic Curve Public Key
 Elliptic curve cryptographic public keys are compressed. A compressed ECC public key uses only the `x` coordinate and the polarity or sign (+/-) of the `y` coordinate to recover the uncompressed public key. Additionally, if we are only interested in reading the public key from a device and verifying a cryptographic signature, we can store only the `x` coordinate in the Open Registry, asserting that this public key coordinate matches the one received from interacting with the device. If the Open Registry contains the same `x` coordinate as is returned by the device, then we need not worry about the polarity of the ECC public key coordinate - the Thing is authentic.
