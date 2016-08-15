@@ -37,8 +37,19 @@ Full ECC URN
 pbk:ec:secp256r1:0260fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6
 ```
 
+## Supported protocols
+The following identity-related protocols are supported by the URN syntax:
+
+* Elliptic Curve public key, secp256r1 key
+* RSA public key, 2048 bit key
+* BLE identifier
+* NFC identifier
+* Serial number
+
+Additional protocols will be added. If you are working on a project and need us to extend our support, please, get in touch with us via our [forum](forum.chronicled.org).
+
 ## Elliptic Curve Public Key
-We will be using compressed elliptic curve cryptographic public keys. A compressed ECC public key uses only the `x` coordinate and the polarity or sign (+/-) of the `y` coordinate to recover the uncompressed public key. Additionally, if we are only interested in reading the public key from a device and verifying a cryptographic signature, we can store only the `x` coordinate in the Open Registry, asserting that this public key coordinate matches the one received from interacting with the device. If the Open Registry contains the same `x` coordinate as is returned by the device, then we need not worry about the polarity of the ECC public key coordinate - the Thing is authentic.
+Elliptic curve cryptographic public keys are compressed. A compressed ECC public key uses only the `x` coordinate and the polarity or sign (+/-) of the `y` coordinate to recover the uncompressed public key. Additionally, if we are only interested in reading the public key from a device and verifying a cryptographic signature, we can store only the `x` coordinate in the Open Registry, asserting that this public key coordinate matches the one received from interacting with the device. If the Open Registry contains the same `x` coordinate as is returned by the device, then we need not worry about the polarity of the ECC public key coordinate - the Thing is authentic.
 
 We have decided to store the polarity as well in order to verify the signature without reading the public key directly from the device. This complies with how compressed ECC public keys are viewed today and will allow better compatability in the future.
 
@@ -97,5 +108,6 @@ pbk:rsa:2048:cb47e6aada931986bb6bbf02c8618437c072cefa4e19c1ee6cb189b95a49e3ce94f
 
 IDs itself which are in hex/binary form should be converted into base64 to save space.
 
-## Resources used
+
+## External resources
 https://www.ietf.org/rfc/rfc4492.txt
